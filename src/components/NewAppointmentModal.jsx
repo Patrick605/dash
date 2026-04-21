@@ -6,25 +6,47 @@ export default function NewAppointmentModal({ isOpen, onClose, onSave }) {
   const [name, setName] = useState('');
   const [service, setService] = useState('Volume Brasileiro');
   const [value, setValue] = useState('');
+  
+  // Format current date + time for default input value
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  const defaultDateTime = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  const [dateStr, setDateStr] = useState(defaultDateTime);
 
   if (!isOpen) return null;
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!name || !value) return;
+    if (!name || !value || !dateStr) return;
     
+    const selectedDate = new Date(dateStr);
+    
+    // Formatting display time/date
+    const today = new Date();
+    const isToday = selectedDate.getDate() === today.getDate() && selectedDate.getMonth() === today.getMonth() && selectedDate.getFullYear() === today.getFullYear();
+    const isYesterday = new Date(today).setDate(today.getDate() - 1) === selectedDate.setHours(0,0,0,0) ? true : false;
+    selectedDate.setTime(new Date(dateStr).getTime()); // Restore time
+    
+    let timeText = '';
+    if (isToday) {
+      timeText = `Hoje, ${pad(selectedDate.getHours())}:${pad(selectedDate.getMinutes())}`;
+    } else {
+      timeText = `${pad(selectedDate.getDate())}/${pad(selectedDate.getMonth()+1)} ${pad(selectedDate.getHours())}:${pad(selectedDate.getMinutes())}`;
+    }
+
     onSave({
-      id: Date.now(),
+      id: Date.now().toString(),
       name,
       service,
       value: Number(value),
-      time: 'Hoje, ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
-      date: new Date().toISOString()
+      time: timeText,
+      date: selectedDate.toISOString()
     });
     
     setName('');
     setValue('');
     setService('Volume Brasileiro');
+    setDateStr(defaultDateTime);
     onClose();
   };
 
@@ -68,6 +90,16 @@ export default function NewAppointmentModal({ isOpen, onClose, onSave }) {
               onChange={(e) => setValue(e.target.value)} 
               placeholder="Ex: 150"
               min="0"
+              required 
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Data e Horário</label>
+            <input 
+              type="datetime-local" 
+              value={dateStr} 
+              onChange={(e) => setDateStr(e.target.value)} 
               required 
             />
           </div>

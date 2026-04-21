@@ -25,17 +25,23 @@ function App() {
   
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  const [toastMsg, setToastMsg] = useState('');
+
   useEffect(() => {
     localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appointments));
   }, [appointments]);
 
   const handleAddAppointment = (newApt) => {
     setAppointments(prev => [newApt, ...prev]);
+    setToastMsg('Atendimento salvo com sucesso!');
+    setTimeout(() => setToastMsg(''), 3000);
   };
 
   const handleDeleteAppointment = (id) => {
     if (window.confirm("Deseja excluir este atendimento?")) {
       setAppointments(prev => prev.filter(apt => apt.id !== id));
+      setToastMsg('Atendimento excluído!');
+      setTimeout(() => setToastMsg(''), 3000);
     }
   };
 
@@ -46,6 +52,12 @@ function App() {
 
   return (
     <div className="app-container">
+      {toastMsg && (
+        <div className="toast-message animate-fade-in">
+          {toastMsg}
+        </div>
+      )}
+      
       <Header />
       
       <main className="main-content">
