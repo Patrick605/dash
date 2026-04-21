@@ -1,0 +1,84 @@
+:root {
+  /* Minimalist feminine palette */
+  --rose: #f4c5d0;
+  --rose-deep: #d48a9a;
+  --rose-light: #fdf0f3;
+  --gold: #d4af37;
+  --gold-light: #f8f4e6;
+  --gold-dark: #b5952f;
+  --cream: #faf7f4;
+  --text-dark: #2a2022;
+  --text-mid: #7a5c63;
+  --text-soft: #a0888e;
+  --white: #ffffff;
+  --border: rgba(196, 140, 155, 0.15);
+  
+  --shadow-sm: 0 2px 8px rgba(212, 138, 154, 0.06);
+  --shadow-md: 0 4px 16px rgba(212, 138, 154, 0.08);
+  --shadow-gold: 0 4px 12px rgba(212, 175, 55, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  background-color: var(--cream);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* App Layout - Mobile Optimized */
+.app-container {
+  max-width: 480px; /* Mobile width */
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: var(--cream);
+  position: relative;
+  overflow-x: hidden;
+  padding-bottom: 5rem; /* space for FABs */
+}
+
+/* Typography styles */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.text-title { font-size: 1.125rem; font-weight: 600; color: var(--text-dark); }
+.text-subtitle { font-size: 0.75rem; color: var(--text-soft); }
+.text-section { font-size: 0.75rem; font-weight: 500; color: var(--text-soft); letter-spacing: 0.08em; text-transform: uppercase; margin: 1.5rem 1.25rem 0.75rem; }
+
+/* Utilities */
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+
+/* Reusable Glass Effect */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Animations */
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }

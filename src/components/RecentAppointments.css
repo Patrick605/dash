@@ -1,0 +1,100 @@
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0 1.25rem;
+}
+
+.appointment-card {
+  display: flex;
+  align-items: center;
+  background: var(--white);
+  padding: 1rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(212, 138, 154, 0.04);
+  gap: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.appointment-card:active {
+  transform: scale(0.98);
+}
+
+.client-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--rose-light);
+  color: var(--rose-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: 2px solid var(--white);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  flex-shrink: 0;
+}
+
+.appointment-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.client-name {
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 0.9375rem;
+  margin-bottom: 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.service-tag {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  background: var(--cream);
+  padding: 0.125rem 0.625rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.appointment-meta {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.appointment-value {
+  font-weight: 600;
+  color: var(--rose-deep);
+  font-size: 0.9375rem;
+  margin-bottom: 0.25rem;
+}
+
+.appointment-time {
+  font-size: 0.6875rem;
+  color: var(--text-soft);
+}
+
+.btn-delete {
+  background: transparent;
+  border: none;
+  color: #c47a8a;
+  opacity: 0.6;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 4px;
+  transition: opacity 0.2s, background 0.2s;
+}
+
+.btn-delete:active, .btn-delete:hover {
+  opacity: 1;
+  background: rgba(196, 122, 138, 0.1);
+}
